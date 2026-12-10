@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "preflight-ios config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "ignore": { "type": "array", "items": { "type": "string" }, "description": "Rule ids to skip." },
+    "severity": { "type": "object", "additionalProperties": { "enum": ["blocker", "warning", "info"] }, "description": "Change a rule's severity." },
+    "sourceIgnore": { "type": "array", "items": { "type": "string" }, "description": "Folder names to leave out of source checks." },
+    "expoIntrospect": { "type": "boolean", "default": true, "description": "Run `expo config --type introspect` for Expo projects." },
+    "urls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "privacy": { "type": "string", "format": "uri" },
+        "terms": { "type": "string", "format": "uri" },
+        "support": { "type": "string", "format": "uri" },
+        "marketing": { "type": "string", "format": "uri" }
+      }
+    },
+    "asc": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "App Store Connect API key. Prefer the ASC_* environment variables so the key stays out of git.",
+      "properties": {
+        "keyId": { "type": "string" },
+        "issuerId": { "type": "string" },
+        "privateKey": { "type": "string" },
+        "privateKeyPath": { "type": "string" },
+        "appId": { "type": "string" },
+        "bundleId": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "physicalGoodsOrServices": { "type": "boolean", "description": "Payments are for physical goods or real-world services (guideline 3.1.3(e))." },
+        "readerApp": { "type": "boolean", "description": "Reader app with the External Link Account entitlement (3.1.3(a))." },
+        "companyAccountsOnly": { "type": "boolean", "description": "Login only with your own, enterprise or education accounts (4.8 exemption)." }
+      }
+    },
+    "probes": {
+      "type": "array",
+      "description": "Live requests that must succeed, e.g. the demo login.",
+      "items": {
+        "type": "object",
+        "required": ["name", "url"],
+        "properties": {
+          "name": { "type": "string" },
+          "method": { "type": "string" },
+          "url": { "type": "string" },
+          "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+          "body": {},
+          "expectStatus": { "type": "integer" },
+          "expectBody": { "type": "string" }
+        }
+      }
+    }
+  }
+}

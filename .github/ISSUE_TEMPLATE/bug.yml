@@ -1,0 +1,19 @@
+name: 🐛 Bug
+description: preflight-ios crashed or behaved wrongly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+  - type: input
+    id: version
+    attributes:
+      label: preflight-ios version and Node version
+      placeholder: npx preflight-ios -v; node -v

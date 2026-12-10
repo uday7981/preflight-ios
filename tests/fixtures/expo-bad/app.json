@@ -1,0 +1,1 @@
+{ "expo": { "name": "Bad", "version": "1.0.0", "ios": { "bundleIdentifier": "com.example.expobad", "supportsTablet": true, "infoPlist": { "NSLocationWhenInUseUsageDescription": "We need your location" } } } }

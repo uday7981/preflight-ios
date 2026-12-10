@@ -1,0 +1,66 @@
+{
+  "name": "preflight-ios",
+  "version": "0.1.0",
+  "description": "Catch App Store rejections before Apple does. Checks your iOS project, .ipa, App Store Connect listing and live URLs against the App Review Guidelines. Works with Swift, React Native, Expo, Flutter, Capacitor and more.",
+  "keywords": [
+    "app-store",
+    "app-review",
+    "ios",
+    "app-store-connect",
+    "rejection",
+    "react-native",
+    "expo",
+    "flutter",
+    "swift",
+    "capacitor",
+    "in-app-purchase",
+    "privacy-manifest",
+    "ci",
+    "sarif",
+    "testflight"
+  ],
+  "license": "MIT",
+  "author": "Uday Kiran Talagana",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uday7981/preflight-ios.git"
+  },
+  "homepage": "https://github.com/uday7981/preflight-ios#readme",
+  "bugs": "https://github.com/uday7981/preflight-ios/issues",
+  "type": "module",
+  "bin": {
+    "preflight-ios": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "docs": "npm run build && node dist/scripts/gen-docs.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

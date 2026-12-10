@@ -1,0 +1,15 @@
+{
+  "name": "preflight-ios",
+  "owner": { "name": "Uday Kiran Talagana", "url": "https://github.com/uday7981" },
+  "metadata": { "description": "Get iOS apps through App Store review the first time." },
+  "plugins": [
+    {
+      "name": "preflight-ios",
+      "source": "./plugin",
+      "description": "Runs the preflight-ios checks, then does the judgement work Apple reviewers care about: privacy policy vs code, App Privacy answers, review notes, demo accounts and a walk through the reviewer's path.",
+      "version": "0.1.0",
+      "category": "development",
+      "keywords": ["ios", "app-store", "app-review", "privacy", "in-app-purchase"]
+    }
+  ]
+}

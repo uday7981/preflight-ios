@@ -1,0 +1,55 @@
+name: 'preflight-ios'
+description: 'Catch App Store rejections before Apple does: checks your iOS project, .ipa, App Store Connect listing and live URLs.'
+author: 'Uday Kiran Talagana'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Project folder to check'
+    default: '.'
+  ipa:
+    description: 'Built .ipa or .xcarchive to inspect (optional)'
+    default: ''
+  asc:
+    description: 'Check App Store Connect (needs ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY in env)'
+    default: 'false'
+  fail-on:
+    description: 'blocker, warning or never'
+    default: 'blocker'
+  upload-sarif:
+    description: 'Upload findings to GitHub code scanning'
+    default: 'true'
+  version:
+    description: 'preflight-ios version to run'
+    default: 'latest'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - id: run
+      shell: bash
+      run: |
+        args=("${{ inputs.path }}" --fail-on never)
+        [ -n "${{ inputs.ipa }}" ] && args+=(--ipa "${{ inputs.ipa }}")
+        [ "${{ inputs.asc }}" = "true" ] && args+=(--asc)
+        npx --yes preflight-ios@${{ inputs.version }} "${args[@]}" --format sarif --output preflight.sarif
+        npx --yes preflight-ios@${{ inputs.version }} "${args[@]}" --format markdown >> "$GITHUB_STEP_SUMMARY" || true
+    - if: ${{ inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      continue-on-error: true
+      with:
+        sarif_file: preflight.sarif
+        category: preflight-ios
+    - shell: bash
+      run: |
+        node -e '
+          const s = JSON.parse(require("fs").readFileSync("preflight.sarif", "utf8"));
+          const r = s.runs[0].results;
+          const b = r.filter(x => x.level === "error").length, w = r.filter(x => x.level === "warning").length;
+          const f = "${{ inputs.fail-on }}";
+          console.log(`preflight-ios: ${b} blockers, ${w} warnings`);
+          process.exit(f === "never" ? 0 : f === "warning" ? (b + w ? 1 : 0) : (b ? 1 : 0));
+        '

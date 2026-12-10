@@ -1,0 +1,1 @@
+{ "name": "expo-bad", "dependencies": { "expo": "~52.0.0", "react-native": "0.76.0", "expo-camera": "~16.0.0", "@stripe/stripe-react-native": "0.38.0", "react-native-google-mobile-ads": "14.0.0" } }

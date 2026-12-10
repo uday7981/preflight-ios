@@ -1,0 +1,28 @@
+name: 🙅 False positive
+description: preflight-ios flagged something that isn't a problem.
+labels: [false-positive]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      placeholder: e.g. permission-unused
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: The finding
+      description: Paste the message (from --format json if you can).
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's fine
+      description: e.g. "Apple approved this exact build", or what the code really does.
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Built with
+      options: [Swift / SwiftUI, Objective-C, React Native, Expo, Flutter, Capacitor / Ionic, Cordova, .NET MAUI, Kotlin Multiplatform, Unity, Other]

@@ -1,0 +1,7 @@
+name: flutter_bad
+dependencies:
+  flutter:
+    sdk: flutter
+  image_picker: ^1.0.0
+  in_app_purchase: ^3.1.0
+  google_sign_in: ^6.2.0

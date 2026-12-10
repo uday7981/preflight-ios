@@ -1,0 +1,1 @@
+{ objects = { buildSettings = { MARKETING_VERSION = 2.1.0; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_ENTITLEMENTS = GoodApp/GoodApp.entitlements; }; }; }

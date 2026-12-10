@@ -1,0 +1,9 @@
+// !$*UTF8*$!
+{ objects = {
+  buildSettings = {
+    INFOPLIST_KEY_NSCameraUsageDescription = "This app needs access to your camera";
+    MARKETING_VERSION = 1.0;
+    TARGETED_DEVICE_FAMILY = "1,2";
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait";
+  };
+}; }

@@ -1,0 +1,10 @@
+{
+  "name": "preflight-ios",
+  "version": "0.1.0",
+  "description": "Get iOS apps through App Store review the first time: automated checks plus the judgement calls reviewers make.",
+  "author": { "name": "Uday Kiran Talagana", "url": "https://github.com/uday7981" },
+  "homepage": "https://github.com/uday7981/preflight-ios",
+  "repository": "https://github.com/uday7981/preflight-ios",
+  "license": "MIT",
+  "keywords": ["ios", "app-store", "app-review", "privacy", "in-app-purchase"]
+}

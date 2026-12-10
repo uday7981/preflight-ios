@@ -1,0 +1,1 @@
+{ objects = { buildSettings = { MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)"; TARGETED_DEVICE_FAMILY = 1; }; }; }

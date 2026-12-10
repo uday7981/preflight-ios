@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+  <key>Name</key><string>Demo Development</string>
+  <key>TeamName</key><string>Example Ltd</string>
+  <key>ExpirationDate</key><date>2030-01-01T00:00:00Z</date>
+  <key>ProvisionedDevices</key><array><string>00008110-000000000000001E</string></array>
+  <key>Entitlements</key><dict><key>get-task-allow</key><true/><key>aps-environment</key><string>development</string></dict>
+</dict></plist>

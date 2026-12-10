@@ -1,0 +1,28 @@
+name: 🍎 Apple rejected my app for something preflight-ios missed
+description: The most useful report you can make. It becomes a new rule.
+labels: [new-rule]
+body:
+  - type: input
+    id: guideline
+    attributes:
+      label: Guideline in the rejection
+      placeholder: e.g. 5.1.1(v), 3.1.2, 4.8, ITMS-91053
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What the rejection said
+      description: Paste the relevant part. Remove names, app names or anything private.
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Built with
+      options: [Swift / SwiftUI, Objective-C, React Native, Expo, Flutter, Capacitor / Ionic, Cordova, .NET MAUI, Kotlin Multiplatform, Unity, Other]
+  - type: textarea
+    id: fix
+    attributes:
+      label: How you fixed it
+      description: What changed so the next submission passed. This is what the rule will check for.
