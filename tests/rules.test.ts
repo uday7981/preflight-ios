@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,6 +57,31 @@ describe('native Swift app with problems', async () => {
 
   it('reads Info.plist keys Xcode generates from build settings', () => {
     expect(messages(r, 'permission-vague').join('\n')).toContain('NSCameraUsageDescription');
+  });
+
+  it.each([false, true])('reads the Xcode iPad orientation list with an explicit plist value: %s', async (explicitPlist) => {
+    const root = mkdtempSync(join(tmpdir(), 'preflight-ipad-'));
+    try {
+      cpSync(fx('swift-bad'), root, { recursive: true });
+      const pbx = join(root, 'ios/BadApp.xcodeproj/project.pbxproj');
+      const orientations = ['Portrait', 'PortraitUpsideDown', 'LandscapeLeft', 'LandscapeRight']
+        .map((o) => `UIInterfaceOrientation${o}`).join('  ');
+      writeFileSync(pbx, readFileSync(pbx, 'utf8').replace(
+        'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait";',
+        `INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "  ${orientations}  ";`,
+      ));
+      if (!explicitPlist) {
+        const plist = join(root, 'ios/BadApp/Info.plist');
+        writeFileSync(plist, readFileSync(plist, 'utf8').replace(
+          '  <key>UISupportedInterfaceOrientations~ipad</key><array><string>UIInterfaceOrientationPortrait</string></array>\n',
+          '',
+        ));
+      }
+      const report = await run({ root, ...opts });
+      expect(ids(report, 'blocker').includes('ipad-multitasking-orientations')).toBe(explicitPlist);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('says which API needs which purpose string', () => {

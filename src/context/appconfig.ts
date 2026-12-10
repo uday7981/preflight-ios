@@ -59,9 +59,10 @@ export function readAppConfig(root: string, project: ProjectInfo, opts: { expoIn
     const text = readFileSync(pbx, 'utf8');
     const rel = relative(root, pbx);
     for (const m of text.matchAll(/INFOPLIST_KEY_(\w+)\s*=\s*("(?:[^"\\]|\\.)*"|[^;]+);/g)) {
-      const key = m[1];
+      const key = m[1] === 'UISupportedInterfaceOrientations_iPad' ? 'UISupportedInterfaceOrientations~ipad' : m[1];
       if (key in values && origin[key] !== rel) continue;
-      values[key] = m[2].replace(/^"|"$/g, '').replace(/\\"/g, '"');
+      const value = m[2].replace(/^"|"$/g, '').replace(/\\"/g, '"');
+      values[key] = key === 'UISupportedInterfaceOrientations~ipad' ? value.split(/\s+/).filter(Boolean) : value;
       origin[key] = rel;
     }
     for (const m of text.matchAll(/MARKETING_VERSION\s*=\s*([^;]+);/g)) {
