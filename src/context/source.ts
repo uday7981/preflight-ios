@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
+import { HTML_REPORT_HEADER } from '../util/html.js';
 
 /** Folders that are never the app's own code. */
 const SKIP_DIRS = new Set([
@@ -27,6 +28,20 @@ export type Lang = keyof typeof LANGS;
 
 const ALL_EXTS = new Set<string>(Object.values(LANGS).flat());
 const MAX_BYTES = 1_500_000;
+
+/** Check just the marker so indexing does not cache every HTML page in the project. */
+function isHtmlReport(path: string): boolean {
+  let fd: number | undefined;
+  try {
+    fd = openSync(path, 'r');
+    const header = Buffer.alloc(HTML_REPORT_HEADER.length);
+    return readSync(fd, header) === header.length && header.toString() === HTML_REPORT_HEADER;
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) closeSync(fd);
+  }
+}
 
 export interface Match {
   file: string;
@@ -68,6 +83,7 @@ export class SourceIndex {
           if (ignore.has(name) || name.endsWith('.xcassets') || name.endsWith('.framework') || name.endsWith('.xcframework')) continue;
           walk(full, depth + 1);
         } else if (ALL_EXTS.has(extname(name)) && st.size <= MAX_BYTES) {
+          if (name.endsWith('.html') && st.isFile() && isHtmlReport(full)) continue;
           this.files.push(relative(root, full));
         }
       }

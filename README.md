@@ -151,6 +151,7 @@ preflight-ios only **reads** from App Store Connect. It never changes your listi
 npx preflight-ios --format sarif --output preflight.sarif   # GitHub code scanning
 npx preflight-ios --format json  --output preflight.json    # your own tooling
 npx preflight-ios --format markdown >> $GITHUB_STEP_SUMMARY # job summary
+npx preflight-ios --format html --output preflight.html     # standalone report to share offline
 ```
 
 The exit code is `1` when there are blockers (or warnings, with `--fail-on warning`).
@@ -210,7 +211,7 @@ npx preflight-ios init             create preflight.config.json
   --no-live          don't fetch URLs or run probes
   --no-project       skip source checks
   --only <ids>       rule ids or categories, comma-separated
-  --format <f>       terminal | json | markdown | sarif
+  --format <f>       terminal | json | markdown | html | sarif
   --output <file>    write the report to a file
   --fail-on <level>  blocker (default) | warning | never
   --verbose          every finding and every skipped rule
