@@ -6,7 +6,7 @@ import pc from 'picocolors';
 
 import { CONFIG_FILES, loadConfig, SAMPLE_CONFIG } from './config.js';
 import { run, VERSION } from './index.js';
-import { renderJson, renderMarkdown, renderSarif } from './report/formats.js';
+import { renderHtml, renderJson, renderMarkdown, renderSarif } from './report/formats.js';
 import { renderTerminal } from './report/terminal.js';
 import { RULES, ruleById } from './rules/index.js';
 
@@ -30,7 +30,7 @@ ${pc.bold('Options')}
   --no-live              Don't fetch privacy / support URLs or run probes
   --no-project           Don't read source code (only --ipa / --asc)
   --only <ids>           Comma-separated rule ids or categories
-  --format <f>           terminal (default), json, markdown, sarif
+  --format <f>           terminal (default), json, markdown, html, sarif
   --output <file>        Write the report to a file
   --fail-on <level>      Exit 1 on: blocker (default), warning, never
   --config <file>        Config file (default: preflight.config.json)
@@ -41,6 +41,7 @@ ${pc.bold('Options')}
 ${pc.bold('Examples')}
   npx preflight-ios ./ios-app --ipa build/MyApp.ipa --asc
   npx preflight-ios --format sarif --output preflight.sarif   ${pc.dim('# GitHub code scanning')}
+  npx preflight-ios --format html --output preflight.html     ${pc.dim('# Standalone report')}
   npx preflight-ios --only payments,privacy
 `;
 
@@ -89,7 +90,11 @@ async function main(argv: string[]): Promise<number> {
   });
 
   const fmt = values.format;
-  const text = fmt === 'json' ? renderJson(report) : fmt === 'markdown' || fmt === 'md' ? renderMarkdown(report) : fmt === 'sarif' ? renderSarif(report) : renderTerminal(report, { verbose: values.verbose });
+  const text = fmt === 'json' ? renderJson(report)
+    : fmt === 'markdown' || fmt === 'md' ? renderMarkdown(report)
+    : fmt === 'html' ? renderHtml(report)
+    : fmt === 'sarif' ? renderSarif(report)
+    : renderTerminal(report, { verbose: values.verbose });
   if (values.output) {
     writeFileSync(values.output, text);
     if (fmt !== 'terminal') print(renderTerminal(report, { verbose: values.verbose }));
@@ -149,9 +154,12 @@ function init(root: string): number {
 }
 
 main(process.argv.slice(2)).then(
-  (code) => process.exit(code),
+  (code) => {
+    // Let stdout drain when a large report is piped to another process.
+    process.exitCode = code;
+  },
   (e) => {
     print(pc.red(`preflight-ios: ${(e as Error).message}`));
-    process.exit(2);
+    process.exitCode = 2;
   },
 );

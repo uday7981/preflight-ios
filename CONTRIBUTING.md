@@ -26,7 +26,7 @@ src/
               appconfig.ts (Info.plist, entitlements, privacy manifests from source),
               ipa.ts (built app), asc.ts (App Store Connect), http.ts (live URLs)
   rules/      one file per area; each rule is a plain object
-  report/     terminal, JSON, Markdown, SARIF
+  report/     terminal, JSON, Markdown, HTML, SARIF
   index.ts    run(): loads the context, runs every rule, builds the report
   cli.ts      the command line
 ```
